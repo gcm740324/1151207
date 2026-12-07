@@ -1,1 +1,144 @@
-大家好，我是Sumi
+from IPython.display import HTML
+
+html_code = """
+<!DOCTYPE html>
+<html lang='zh-TW'>
+<head>
+    <meta charset='UTF-8'>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif, 'Microsoft JhengHei';
+            background-color: #f7f9fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #ff6b6b;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .section {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #e0e0e0;
+            padding-bottom: 20px;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        h2 {
+            color: #4ecdc4;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        h2::before {
+            content: '🎈';
+            margin-right: 8px;
+        }
+        .schedule-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        .time {
+            font-weight: bold;
+            color: #ff6b6b;
+            min-width: 100px;
+        }
+        .details h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        .details p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .tips {
+            background-color: #fff9db;
+            border-left: 5px solid #fcc419;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .tips-title {
+            font-weight: bold;
+            color: #f59f00;
+            margin-bottom: 8px;
+        }
+        .tips-list {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <h1>🍀 週末親子自然生態輕旅行</h1>
+        <div class='subtitle'>親近自然、輕鬆慢活的幸福一日提案</div>
+        
+        <div class='section'>
+            <h2>推薦行程規劃</h2>
+            
+            <div class='schedule-item'>
+                <div class='time'>09:30 - 11:30</div>
+                <div class='details'>
+                    <h3>📍 綠意微風森林公園</h3>
+                    <p>在寬闊的大草坪上奔跑，體驗大自然探索。這裡設有安全的兒童探索遊樂區、沙坑與溫馨的松鼠步道，非常適合孩子放電。</p>
+                </div>
+            </div>
+            
+            <div class='schedule-item'>
+                <div class='time'>12:00 - 13:30</div>
+                <div class='details'>
+                    <h3>📍 有機生態農場（午餐時間）</h3>
+                    <p>享用在地食材製作的健康小農料理。午餐後可以參加「動手拔蔬菜」或「多肉植物盆栽 DIY」，寓教於樂。</p>
+                </div>
+            </div>
+            
+            <div class='schedule-item'>
+                <div class='time'>14:00 - 16:00</div>
+                <div class='details'>
+                    <h3>📍 湖畔療癒散步 & 輕舟體驗</h3>
+                    <p>微風徐徐，帶著孩子在平緩的湖畔步道騎乘滑步車，或是搭乘安全的家庭手划船，近距離觀察水鳥與魚群。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class='section'>
+            <div class='tips'>
+                <div class='tips-title'>💡 貼心小提醒 (Tips)</div>
+                <ul class='tips-list'>
+                    <li>建議攜帶防蚊液與防曬帽，戶外親近自然最重要。</li>
+                    <li>多備一套換洗衣物，讓孩子可以盡情在沙坑與草地上玩耍。</li>
+                    <li>準備好輕便水壺，隨時補水、保持活力！</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+"""
+
+HTML(html_code)
