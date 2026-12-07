@@ -1,35 +1,79 @@
+from IPython.display import HTML
 
+html_code = """
 <!DOCTYPE html>
 <html lang='zh-TW'>
 <head>
     <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
     <style>
         body {
             font-family: 'Helvetica Neue', Arial, sans-serif, 'Microsoft JhengHei';
-            background-color: #f7f9fa;
+            background-color: #f0f7f4;
             margin: 0;
             padding: 20px;
             color: #333;
         }
         .container {
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             background: white;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
         }
         h1 {
             color: #ff6b6b;
             text-align: center;
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-size: 30px;
+            margin-bottom: 5px;
         }
         .subtitle {
             text-align: center;
-            color: #777;
-            margin-bottom: 30px;
+            color: #666;
+            margin-bottom: 25px;
             font-size: 16px;
+        }
+        /* 區域選擇按鈕樣式 */
+        .region-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .region-btn {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #a5d6a7;
+            padding: 10px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .region-btn:hover {
+            background-color: #c8e6c9;
+            transform: translateY(-2px);
+        }
+        .region-btn.active {
+            background-color: #4caf50;
+            color: white;
+            border-color: #4caf50;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        /* 行程內容區塊 */
+        .itinerary-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        .itinerary-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .section {
             margin-bottom: 25px;
@@ -40,47 +84,49 @@
             border-bottom: none;
         }
         h2 {
-            color: #4ecdc4;
-            font-size: 20px;
+            color: #008080;
+            font-size: 22px;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
         }
         h2::before {
-            content: '🎈';
+            content: '🌿';
             margin-right: 8px;
         }
         .schedule-item {
             display: flex;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
         .time {
             font-weight: bold;
             color: #ff6b6b;
-            min-width: 100px;
+            min-width: 110px;
+            font-size: 15px;
         }
         .details h3 {
-            margin: 0 0 5px 0;
-            font-size: 16px;
+            margin: 0 0 6px 0;
+            font-size: 17px;
             color: #2c3e50;
         }
         .details p {
             margin: 0;
-            color: #666;
-            font-size: 14px;
+            color: #555;
+            font-size: 14.5px;
             line-height: 1.6;
         }
         .tips {
             background-color: #fff9db;
             border-left: 5px solid #fcc419;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
         }
         .tips-title {
             font-weight: bold;
-            color: #f59f00;
+            color: #e67e22;
             margin-bottom: 8px;
+            font-size: 15px;
         }
         .tips-list {
             margin: 0;
@@ -93,47 +139,189 @@
 </head>
 <body>
     <div class='container'>
-        <h1>🍀 週末親子自然生態輕旅行</h1>
-        <div class='subtitle'>親近自然、輕鬆慢活的幸福一日提案</div>
+        <h1>🗺️ 全台親子輕旅行地圖</h1>
+        <div class='subtitle'>點選下方區域，探索最適合帶孩子出遊的特色一日提案</div>
         
-        <div class='section'>
-            <h2>推薦行程規劃</h2>
-            
-            <div class='schedule-item'>
-                <div class='time'>09:30 - 11:30</div>
-                <div class='details'>
-                    <h3>📍 綠意微風森林公園</h3>
-                    <p>在寬闊的大草坪上奔跑，體驗大自然探索。這裡設有安全的兒童探索遊樂區、沙坑與溫馨的松鼠步道，非常適合孩子放電。</p>
+        <!-- 互動按鈕 -->
+        <div class='region-selector'>
+            <button class='region-btn active' onclick='switchRegion("north")'>北部 ‧ 科技與自然</button>
+            <button class='region-btn' onclick='switchRegion("central")'>中部 ‧ 藝術與牧場</button>
+            <button class='region-btn' onclick='switchRegion("south")'>南部 ‧ 歷史與探索</button>
+            <button class='region-btn' onclick='switchRegion("east")'>東部 ‧ 山海與慢活</button>
+        </div>
+
+        <!-- 北部行程 -->
+        <div id='north' class='itinerary-content active'>
+            <div class='section'>
+                <h2>北部一日遊：科技與鐵道大自然</h2>
+                <div class='schedule-item'>
+                    <div class='time'>09:30 - 11:30</div>
+                    <div class='details'>
+                        <h3>📍 國立臺灣科學教育館 / 天文館</h3>
+                        <p>動手玩科學，體驗立體劇場，非常適合激發小朋友的想像力與好奇心，雨天也完全不用擔心。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>12:00 - 13:30</div>
+                    <div class='details'>
+                        <h3>📍 鐵道部園區（北門館）</h3>
+                        <p>在充滿復古風情的古蹟中看迷你蒸汽火車動態模型展，園區內設有專為兒童設計的互動展間。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>14:00 - 16:30</div>
+                    <div class='details'>
+                        <h3>📍 八斗子潮境公園 & 潮境智能海洋館</h3>
+                        <p>在海風迎面吹來的草地上放風箏，接著進到智能海洋館觀賞美麗的沉浸式海底投影，認識台灣周邊豐富的海洋生態。</p>
+                    </div>
                 </div>
             </div>
-            
-            <div class='schedule-item'>
-                <div class='time'>12:00 - 13:30</div>
-                <div class='details'>
-                    <h3>📍 有機生態農場（午餐時間）</h3>
-                    <p>享用在地食材製作的健康小農料理。午餐後可以參加「動手拔蔬菜」或「多肉植物盆栽 DIY」，寓教於樂。</p>
-                </div>
-            </div>
-            
-            <div class='schedule-item'>
-                <div class='time'>14:00 - 16:00</div>
-                <div class='details'>
-                    <h3>📍 湖畔療癒散步 & 輕舟體驗</h3>
-                    <p>微風徐徐，帶著孩子在平緩的湖畔步道騎乘滑步車，或是搭乘安全的家庭手划船，近距離觀察水鳥與魚群。</p>
+            <div class='section'>
+                <div class='tips'>
+                    <div class='tips-title'>💡 北部出遊貼心小提醒</div>
+                    <ul class='tips-list'>
+                        <li>科教館及天文館展區較大，建議準備好推車方便小小孩移動。</li>
+                        <li>海邊風較大，可多備一件輕便薄外套防風。</li>
+                    </ul>
                 </div>
             </div>
         </div>
 
-        <div class='section'>
-            <div class='tips'>
-                <div class='tips-title'>💡 貼心小提醒 (Tips)</div>
-                <ul class='tips-list'>
-                    <li>建議攜帶防蚊液與防曬帽，戶外親近自然最重要。</li>
-                    <li>多備一套換洗衣物，讓孩子可以盡情在沙坑與草地上玩耍。</li>
-                    <li>準備好輕便水壺，隨時補水、保持活力！</li>
-                </ul>
+        <!-- 中部行程 -->
+        <div id='central' class='itinerary-content'>
+            <div class='section'>
+                <h2>中部一日遊：藝術綠意與萌萌牧場</h2>
+                <div class='schedule-item'>
+                    <div class='time'>09:30 - 11:30</div>
+                    <div class='details'>
+                        <h3>📍 國立台灣美術館 & 兒童繪本館</h3>
+                        <p>大草皮能散步，館內還有專為兒童量身打造的繪本閱讀區，能讓孩子在舒適安靜的空間裡自由閱讀，培養藝術氣息。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>12:00 - 14:00</div>
+                    <div class='details'>
+                        <h3>📍 觀光牧場（午餐與體驗）</h3>
+                        <p>享用香濃鮮乳火鍋。餐後帶著小朋友一起餵小牛、親近大自然，認識乳牛的一天，品嚐新鮮的手工鮮奶冰淇淋。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>14:30 - 16:30</div>
+                    <div class='details'>
+                        <h3>📍 溪頭妖怪村 / 東勢林場</h3>
+                        <p>徜徉在滿滿芬多精的森林步道中，沿途設置的多樣化木製兒童體能挑戰設施，能讓精力充沛的孩子盡情玩樂。</p>
+                    </div>
+                </div>
+            </div>
+            <div class='section'>
+                <div class='tips'>
+                    <div class='tips-title'>💡 中部出遊貼心小提醒</div>
+                    <ul class='tips-list'>
+                        <li>親近牧場小動物時，請提醒小朋友輕聲細語，避免驚嚇到動物。</li>
+                        <li>森林與山區蚊蟲較多，務必攜帶防蚊液與止癢藥膏。</li>
+                    </ul>
+                </div>
             </div>
         </div>
+
+        <!-- 南部行程 -->
+        <div id='south' class='itinerary-content'>
+            <div class='section'>
+                <h2>南部一日遊：歷史童趣與糖廠探索</h2>
+                <div class='schedule-item'>
+                    <div class='time'>09:00 - 11:30</div>
+                    <div class='details'>
+                        <h3>📍 國立臺灣歷史博物館</h3>
+                        <p>館內設有超好玩的「時光車站」火車劇場，戶外的時光萬花筒與雙層遊戲沙坑更讓孩子們玩到不想離開。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>12:00 - 14:00</div>
+                    <div class='details'>
+                        <h3>📍 十鼓文創園區（糖廠園區）</h3>
+                        <p>舊糖廠改建的奇幻空間，體驗幼兒版的極速滑梯、觀賞震撼人心的擊鼓表演，並坐上五分車探索舊鐵道文化。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>14:30 - 16:30</div>
+                    <div class='details'>
+                        <h3>📍 奇美博物館戶外奧林匹亞草坪</h3>
+                        <p>欣賞如歐式宮殿般的建築，並在寬闊的湖畔餵鴨子、在樹蔭下野餐吹泡泡，度過悠閒的午後時光。</p>
+                    </div>
+                </div>
+            </div>
+            <div class='section'>
+                <div class='tips'>
+                    <div class='tips-title'>💡 南部出遊貼心小提醒</div>
+                    <ul class='tips-list'>
+                        <li>南部陽光普照，防曬、遮陽帽、太陽眼鏡是必備用品。</li>
+                        <li>草地戶外活動多，記得多帶 2-3 包濕紙巾方便隨時幫孩子擦拭清潔。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 東部行程 -->
+        <div id='east' class='itinerary-content'>
+            <div class='section'>
+                <h2>東部一日遊：藍色太平洋與慢活農場</h2>
+                <div class='schedule-item'>
+                    <div class='time'>09:30 - 11:30</div>
+                    <div class='details'>
+                        <h3>📍 初鹿牧場 / 瑞穗牧場</h3>
+                        <p>親手拔草餵小羊，躺在翠綠的大草原上吹著東海岸微風，享受純淨無污染的世外桃源。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>12:00 - 14:00</div>
+                    <div class='details'>
+                        <h3>📍 七星潭海岸風景區（或鐵花村週邊午餐）</h3>
+                        <p>堆疊美麗的鵝卵石、聽著療癒的海浪聲、觀察寄居蟹，與藍色太平洋留下一張美麗的全家福合影。</p>
+                    </div>
+                </div>
+                <div class='schedule-item'>
+                    <div class='time'>14:30 - 16:30</div>
+                    <div class='details'>
+                        <h3>📍 立川漁場</h3>
+                        <p>體驗懷舊好玩的「摸蜊仔兼洗褲」，讓孩子捲起褲管踩進清涼澄澈的湧泉水中摸黃金蜆，現烤黃金蜆更是美味！</p>
+                    </div>
+                </div>
+            </div>
+            <div class='section'>
+                <div class='tips'>
+                    <div class='tips-title'>💡 東部出遊貼心小提醒</div>
+                    <ul class='tips-list'>
+                        <li>立川漁場摸蜊仔需要涉水，請務必幫孩子多準備一套替換衣服與小毛巾。</li>
+                        <li>東部大眾運輸班次較少，建議租車自駕，行程安排上會更具彈性。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </div>
+
+    <!-- 簡單的 JavaScript 切換功能 -->
+    <script>
+        function switchRegion(regionId) {
+            // 隱藏所有行程
+            const contents = document.querySelectorAll('.itinerary-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有按鈕的 active 樣式
+            const buttons = document.querySelectorAll('.region-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // 顯示當前選中的行程與按鈕樣式
+            document.getElementById(regionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
 </body>
 </html>
+"""
+
+HTML(html_code)
